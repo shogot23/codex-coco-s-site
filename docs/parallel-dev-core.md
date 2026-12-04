@@ -15,7 +15,7 @@
 - wave 計画、wave 実行、wave 統合
 - repo 固有の verify コマンドやブランド規約
 - ai-worklog への記録連携
-- `claude-review-gate` など追加 gate の有効化判断
+- `glm-review` など追加 gate の有効化判断
 
 ## 基本原則
 

@@ -50,7 +50,7 @@ frontend 実装に着手する前、以下 3 点を短く定義してから始�
 
 - frontend 変更後は `npm run verify:frontend` を通すこと
 - ドキュメントのみの追加では skip 可能（理由を記録すること）
-- `publish/dev-critical` の変更では review gate を必ず完了させる
+- `publish/dev-critical` の変更では `docs/parallel-dev-config.md` の `glm-review` を必ず完了させる。
 
 ## 最小差分原則
 

@@ -9,7 +9,9 @@
 ## Review Gate
 
 - すべての変更は最初に `record-fast` / `record-safe` / `publish/dev-critical` を判定する。
-- この repo の `publish/dev-critical` 条件、verify コマンド、現在の Claude review 要件は `docs/parallel-dev-config.md` を正本として参照する。
+- この repo の `publish/dev-critical` 条件、verify コマンド、現在のレビュー要件は `docs/parallel-dev-config.md` を正本として参照する。
+
+- このリポジトリでは共通規約の旧ゲート参照に代えて `glm-review` を適用する。着手前にスキルを読む。
 
 ## 基本運用ルール
 
@@ -101,4 +103,4 @@
 - brand と first viewport の意図が壊れていない。
 - mobile / desktop の確認が終わっている。
 - `lint` / `typecheck` / `build` / `test:e2e` が通っている。
-- `publish/dev-critical` 変更では Claude review gate が `ok: true` になっている。
+- `publish/dev-critical` 変更では `glm-review` が成立し、有効な blocking 指摘が解消されている。
