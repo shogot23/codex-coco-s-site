@@ -31,7 +31,7 @@
 
 - frontend 変更後は `npm run lint` → `npm run typecheck` → `npm run build` → `npm run test:e2e` を順に実行する
 - 完了時は `npm run verify:frontend` で最終確認する
-- `publish/dev-critical` の変更後、および commit / PR / merge 前には、現在の環境で利用している Claude ベースの review gate を完了させる
+- `publish/dev-critical` の変更後、および commit / PR / merge 前には、`glm-review` に従って OpenCode の GLM-5.4 でレビューする。送信許可、レビュー成立、有効な blocking 指摘の解消を確認してから次工程に進む。送信許可が確認できない場合やレビュー不成立の場合は未レビューとして扱う。
 - この rollout では repo 内に新しい gate 実装や skill 実体は追加しない
 
 ## この rollout で持ち込まないもの
