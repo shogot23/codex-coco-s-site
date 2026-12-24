@@ -14,7 +14,7 @@
 - [x] 読者例が仮例とわかる。bookConnection / bodyは本人目線で、本人の実践・読了を推測しない。研究の写真課題、今回の翻案、未検証の短縮版を区別し、安全な対象範囲と中止目安を保つ。
 - [x] PCとmobileのpreviewで一覧・詳細・画像・手順・出典・関連レビュー導線を確認。draft previewはnoindex/nofollow、横はみ出しなし。
 - [x] 対象だけを `published:true` にした後、production用の詳細ページはindex可能な状態で、レビューとの相互リンクが動作する。
-- [x] `npm run test:works` の全テストを保持。base `6cbe087` の固定値46件は作業前に確認済み。変更前にも値を再確認し、今回1件の増分だけテスト名と期待値を46→47へ更新する。baseが更新された場合は実測値+1とし、その差異を記録する。
+- [x] `npm run test:works` の全テストを保持。開始時のbase `6cbe087` は46件で、初回の期待値を46→47へ更新した。PR #244がmainに入った後の最新base `abf6fb7` は47件。このPRで増える1件だけをテスト名と期待値47→48へ更新する。
 - [x] `verify:frontend` と `check:works-dist` が通り、詳細HTML・480/1080画像・共有画像を出力する。
 - [ ] CIとmerge可能状態が確認できる。squash merge後のPages runがmerge SHAに対応し、本番ホームのワークCTA、一覧の対象ワーク・詳細・レビューリンク・画像を確認する。SNS投稿なし。
 
@@ -23,8 +23,11 @@
 - [x] `npm run works:import -- <絶対site-work.json> --dry-run`
 - [x] `npm run works:import -- <絶対site-work.json>`
 - [x] `npm run test:works`（今回分のみ固定件数を46→47に更新後、35/35）
+- [x] 最新base `abf6fb7` を統合後に `npm run test:works`（固定値47→48、35/35）
 - [x] `npm run verify:frontend`（163 passed、7 skipped）
 - [x] `npm run check:works-dist`
+- [x] 最新base統合後に `npm run test:works-preview`（desktop/mobile 108/108）
+- [x] 最新base統合後に `npm run verify:frontend`（165 passed、7 skipped）と `npm run check:works-dist`
 
 ## Manual Checks
 

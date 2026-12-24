@@ -19,12 +19,12 @@
 
 ## Scope
 
-- 含める: `practice-question-2min` のMarkdown / PNG、今回分PlanGate・検証記録、固定件数テスト名と期待値だけの1件増分（現baseで確認した46→47）のみ。
+- 含める: `practice-question-2min` のMarkdown / PNG、今回分PlanGate・検証記録、固定件数テスト名と期待値だけの1件増分。作業開始時のbaseでは46→47、PR #244反映後の最新baseでは47→48。
 - 含めない: 12/18・12/21旧納品の取り込み、SNS投稿、既存ワークの遡及公開、画像生成・差し替え、無関係なテストや本文の変更、本体checkoutの編集。
 
 ## Constraints
 
-- 既存運用との整合: `docs/works-publishing.md`、`docs/parallel-dev-config.md`、ブランド3文書、`glm-review`、`pr-merge` に従う。最新 `origin/main` 6cbe087から作った新規隔離worktreeを使う。
+- 既存運用との整合: `docs/works-publishing.md`、`docs/parallel-dev-config.md`、ブランド3文書、`glm-review`、`pr-merge` に従う。開始時に `origin/main` 6cbe087から作った新規隔離worktreeを使い、PR作業中にPR #244でmainが更新された後は最新baseを統合して件数を再確認する。
 - 納期 / 優先度: 今回の実行内で本番確認まで進める。
 - 触ってよいファイルや領域: `src/content/works/practice-question-2min.md`、`src/assets/works/practice-question-2min.png`、`scripts/work-import.test.mjs` の固定件数テスト名と期待値のみ、本PlanGate配下の記録のみ。
 

@@ -22,7 +22,13 @@
 ## Test Count
 
 - The base worktree had 46 Markdown files and the assertion expected 46. After adding exactly one target article, the first `npm run test:works` run failed only with `47 !== 46` in the fixed-count test.
-- Updated only the fixed-count test name and expected value to 47. Reruns before and after `published:true` passed 35/35. No other test expectation or coverage changed.
+- Updated only the fixed-count test name and expected value to 47 at the initial base. Reruns before and after `published:true` passed 35/35. No other test expectation or coverage changed at that stage.
+
+## Latest Base Integration
+
+- During PR #243 review, `origin/main` advanced through PR #244 from `6cbe0872af0444cd87087da366d98142e6ea34cc` to `abf6fb7d2c56233b018150dfae1b93cd70af7677`. PR #244 added the separate `name-the-story-1min` work, bringing the latest base count to 47.
+- Integrated `origin/main` into the isolated publication branch with a history-preserving merge; no rebase or force-push. This PR still adds only `practice-question-2min` relative to the new base.
+- Updated the fixed-count test name and expectation from 47 to 48, adding only this PR's one work to the verified latest base. Post-integration `npm run test:works` passed 35/35; desktop/mobile works preview passed 108/108; `npm run verify:frontend` passed with 165 E2E and 7 skipped; `npm run check:works-dist` passed.
 
 ## Published Build
 
@@ -35,5 +41,5 @@
 
 ## Release Gates
 
-- Latest fetched `origin/main` is still `6cbe0872af0444cd87087da366d98142e6ea34cc` (#242); the parallel work has not changed this branch's base yet.
-- Final reviews, commit, PR, CI, squash merge, Pages, and live production checks are pending.
+- Latest fetched `origin/main` is `abf6fb7d2c56233b018150dfae1b93cd70af7677` (#244). The base update is integrated into the branch; the post-integration head requires fresh review and CI.
+- PR #243's earlier CI passed before the base advanced. Post-integration review/commit/push/CI, squash merge, Pages, and live production checks remain pending.
