@@ -204,6 +204,14 @@ for (const { slug, review, gallery, title, book, published, steps } of items) te
   const actualPurchaseUrls = await purchaseLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
   expect(expectedPurchaseUrls.length).toBeGreaterThan(0);
   for (const url of expectedPurchaseUrls) expect(actualPurchaseUrls).toContain(url);
+  // A related gallery can contribute legitimate purchase links to the same section.
+  const galleryHasPurchaseLinks = expectedGalleries.some((expectedGallery) => {
+    const source = readFileSync(`src/content/gallery/${expectedGallery}.md`, 'utf8');
+    return /^purchaseLinks:/m.test(source.split('---')[1] ?? '');
+  });
+  if (purchaseLinksJson && review && !gallery && !galleryHasPurchaseLinks) {
+    expect([...actualPurchaseUrls].sort()).toEqual([...expectedPurchaseUrls].sort());
+  }
   expect(new Set(actualPurchaseUrls).size).toBe(actualPurchaseUrls.length);
   for (const link of await purchaseLinks.all()) {
     await expect(link).toHaveAttribute('target', '_blank');

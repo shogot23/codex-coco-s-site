@@ -2,7 +2,7 @@
 
 ## Current state
 
-- Stage: implementation, required local verification, and both final reviews are complete; latest origin/main was rechecked. Commit, PR/CI, merge, and Pages verification remain.
+- Stage: implementation and required local verification are complete. The merge-time E2E gap is repaired, and both CLIs passed the new packet hash. The branch update and CI rerun are pending; PR #245 remains open, with merge and Pages verification still ahead.
 - Worktree: `/private/tmp/coco-site-reader-next-step-2min-20261227`
 - Branch: `codex/works-autopublish-20261227-reader-next-step-2min`
 - Base: `origin/main` at `37ed149331a4245c177108597ded261995669aa5`
@@ -94,12 +94,12 @@ Built output checks:
 
 ## Remaining work
 
-- Claude/OpenCode final review is complete for the scoped source packet; see evidence below. No source or test file changed after that review. The latest remote mainline and 48-to-49 fixed-count expectation were checked with no conflict.
+- The first final-review packet passed both CLIs, then a merge-time GLM review found a blocking E2E exact-list gap. The corrected packet below passed both CLIs. The latest remote mainline and fixed-count expectation were checked with no conflict.
 - Recheck `origin/main` and fixed-count/test conflicts before commit because another isolated branch is active; do not touch that branch.
 - Commit, push, create the PR, confirm CI and mergeability, repeat both reviews immediately before squash merge, and merge only after all gates pass.
 - Verify the Pages deployment, public list/detail, reciprocal review link, and served 480/1080 images and hashes. Then update this status and the daily record with PR, merge, Pages run, and production evidence.
 
-### Final change reviews and evidence decisions
+### Review evidence and decisions
 
 - Final review packet hash: `f62c3441b4513ac02458d381279e9427155e91577bf1953e5d8f8b2135632379`. It covered `pbi-input.md`, `plan.md`, `test-cases.md`, the new work Markdown, and the full current contents of `scripts/work-import.test.mjs` and `tests/e2e/works.spec.ts`. Both CLI reviews were tied to this same source packet. The PNG binary and these post-verification record files (`status.md`, `daily-2026-12-27.md`) were not sent; the source image hash and visual checks are recorded above. The review record itself is kept here to avoid a self-referential packet hash.
 
@@ -132,3 +132,26 @@ Built output checks:
 #### Staged whitespace check
 
 - `git diff --cached --check` reports only one extra blank line at EOF in each of `pbi-input.md`, `plan.md`, and `test-cases.md`. These three PlanGate files already passed both review stages and the final packet hash. Their contents remain unchanged; this is a formatting-only warning. No source/test code warning was reported. Check the repository CI requirements before merge; if they enforce this check, make a minimal edit and rerun the affected reviews.
+
+
+#### Merge-time finding and scoped repair
+
+- After CI passed, the required merge-time OpenCode review of the unchanged `f62c3441b4513ac02458d381279e9427155e91577bf1953e5d8f8b2135632379` packet returned `changes_requested`, one Medium blocking finding. It showed that expected URLs were checked as a subset of rendered URLs, so an extra rendered URL could pass.
+- The site route combines purchase links from the book review and related published detail galleries, then removes duplicate URLs (`src/pages/works/[slug].astro`, lines 23–27). Two existing works linked to `haiboku-no-sports-gaku` have one legitimate related-gallery URL in addition to the review URL. A blanket review-versus-rendered list comparison would reject those valid pages.
+- For the current inline-JSON review case, the associated published gallery `business-seisei-ai-de-sekai-wa-kou-kawaru-imai-shota` has no `purchaseLinks`. The E2E test now compares the complete sorted URL lists for an inline-JSON review when the work has no direct gallery and its expected related galleries have no purchase links. Cases with possible gallery-added URLs keep the existing review-URL membership, rendered-URL uniqueness, and target/rel assertions. Production code and existing content are unchanged.
+- Post-repair checks: `npm run test:works` — 35 passed; `npm run verify:frontend` — lint/typecheck/build passed and Playwright 167 passed, 7 skipped, 0 failed; `npm run check:works-dist` — passed. The new work passed the round-trip in Chromium and mobile-chrome; the two existing gallery-linked works passed as well.
+- The reviewed source packet hash changed after this one-line scoped test repair. Both CLIs passed the repaired packet before the PR update; PR #245 still contains the prior reviewed head until the branch push.
+
+#### Repaired packet review results
+
+- New packet SHA-256: `f407a8117d6a1c095fd1fc0a3b52de54f11e0a5e384fa302111b784f1fba6157`. It covers the same PBI, plan, test cases, work Markdown and test sources plus a temporary, non-repository context excerpt of the existing page link composition and the target's related gallery data. The context file is not committed.
+- OpenCode 2.4.2, actual model `zai-coding-plan/glm-5.4`, high effort; session `ses_d47c8f970ffeJXmTGWENknh1Vt`, elapsed 129.96s. `review_received`, exit 0, verdict `pass`, issues 0; target hash matches the packet. Its unverified list concerns delivery/binary and local execution evidence not sent in the packet; the corresponding SHA, import, preview, and test evidence is recorded in this status. PR/Pages checks remain pending for the new head.
+- Claude `glm-5.3`, low effort: `arch` elapsed 33.17s, prompt SHA `d2d1b8f951f37f61623454fe357c03b7f9b44d0e3e512a7a98c27d9fe325b4ac`; `diff` elapsed 22.68s, prompt SHA `29f6db736c5312be10d7a3b129e241855078f83271f7ae67ef6061acf7b08214`. Both exited 0 with valid `type:result/subtype:success`, one schema-error dispatch then one successful structured dispatch, `ok:true`, blocking 0.
+- The diff review confirmed `readFileSync` was already imported at `tests/e2e/works.spec.ts:3`. The fixed-count test name and assertion in `scripts/work-import.test.mjs:188,190` both say 49; that file was part of the GLM packet, though the Claude diff excerpt did not contain its committed change.
+
+Advisory decisions for the repaired packet:
+
+- `galleryHasPurchaseLinks` uses the existing frontmatter split pattern and a key-presence check. For current target data the related gallery frontmatter has no `purchaseLinks` field, so the exact comparison runs; a future frontmatter value containing `---` could make the guard skip the extra comparison. The existing page still includes its valid URLs, and all nonempty/membership/duplicate/target/rel checks remain. No broader frontmatter parser change was made.
+- Claude noted that the fixed-count diff was not visible in its `HEAD`-relative test patch, because 48→49 was already committed before the repair review. Direct inspection of the file and the successful `test:works` run confirm both the name and expected count are 49. No additional code change is needed.
+
+The repaired local verification sequence passed: `npm run test:works` (35/35), `npm run verify:frontend` (lint/typecheck/build and Playwright 167 passed, 7 skipped, 0 failed; target round-trip passed in Chromium and mobile-chrome), then `npm run check:works-dist` (pass). The two existing cases with gallery-added purchase URLs also passed.
