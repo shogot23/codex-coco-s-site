@@ -193,10 +193,25 @@ for (const { slug, review, gallery, title, book, published, steps } of items) te
   await expect(bookSection.locator(`a[href="${base}${bookPath}/"]`)).toContainText(book);
   if (!review) await expect(bookSection.locator('a[href*="/reviews/"]')).toHaveCount(0);
   const purchaseLinks = bookSection.locator('a[href^="https://af.moshimo.com/"]');
-  const expectedPurchaseUrls = [...readFileSync(`src/content/${bookPath}.md`, 'utf8').matchAll(/^\s+url: "(https:\/\/af\.moshimo\.com\/[^"]+)"$/gm)].map((match) => match[1]);
+  const bookSource = readFileSync(`src/content/${bookPath}.md`, 'utf8');
+  const bookHeader = bookSource.split('---')[1] ?? '';
+  const purchaseLinksJson = bookHeader.match(/^purchaseLinks:\s*(\[[^\r\n]*\])\s*$/m)?.[1];
+  const expectedPurchaseUrls = purchaseLinksJson
+    ? (JSON.parse(purchaseLinksJson) as Array<{ url: string }>)
+      .map(({ url }) => url)
+      .filter((url) => url.startsWith('https://af.moshimo.com/'))
+    : [...bookSource.matchAll(/^\s+url:\s*"(https:\/\/af\.moshimo\.com\/[^"]+)"$/gm)].map((match) => match[1]);
   const actualPurchaseUrls = await purchaseLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
   expect(expectedPurchaseUrls.length).toBeGreaterThan(0);
   for (const url of expectedPurchaseUrls) expect(actualPurchaseUrls).toContain(url);
+  // A related gallery can contribute legitimate purchase links to the same section.
+  const galleryHasPurchaseLinks = expectedGalleries.some((expectedGallery) => {
+    const source = readFileSync(`src/content/gallery/${expectedGallery}.md`, 'utf8');
+    return /^purchaseLinks:/m.test(source.split('---')[1] ?? '');
+  });
+  if (purchaseLinksJson && review && !gallery && !galleryHasPurchaseLinks) {
+    expect([...actualPurchaseUrls].sort()).toEqual([...expectedPurchaseUrls].sort());
+  }
   expect(new Set(actualPurchaseUrls).size).toBe(actualPurchaseUrls.length);
   for (const link of await purchaseLinks.all()) {
     await expect(link).toHaveAttribute('target', '_blank');
