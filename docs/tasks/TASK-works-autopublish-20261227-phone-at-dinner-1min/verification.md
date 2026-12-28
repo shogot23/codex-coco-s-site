@@ -1,9 +1,9 @@
 # Verification
 
-## Scope and source integrity
+## Base and source integrity
 
-- Base: `origin/main` `37ed149331a4245c177108597ded261995669aa5`。
-- Delivery manifest `task-record/delivery.json` SHA-256: `c62642f8fdb2d3d700be4d9f59b50348f9eb571f2490996f03d4d99c13ee013d`; its seven file hashes all match the inbox copies and its byte-comparison field is `true`.
+- Current base: `origin/main` `5001b07110539d3f8cbf6b6daeb5ab1b4372668a`, after PR #245. It contains 49 work Markdown files; this branch contains 50 after adding `phone-at-dinner-1min`.
+- Delivery manifest SHA-256: `c62642f8fdb2d3d700be4d9f59b50348f9eb571f2490996f03d4d99c13ee013d`. Its seven recorded hashes match the input package; `cmp` is `true`.
 
 | Delivered file | SHA-256 |
 | --- | --- |
@@ -15,41 +15,35 @@
 | `x-post.txt` | `22f7adb8acc83771944214722f05b0ce9cf1f3ac38b093b58ade0eada9f2e67d` |
 | `帳の向こう_食卓でスマホをしまう1分.png` | `dee972ef5e0d3703f06224def2303115117cb5795c8cee8de9f1d1b6262f2b41` |
 
-- The delivery record's `count=54` points to the work history, not the seven-file hash map. `history.json` SHA-256 is `e01d34ee78fc5b5aa53e7541f2afe6dd32cb720ba2bf55a27f8fceccc4e818c7`; it contains 54 entries.
-- The PNG is 1080×1350. Imported copy is byte-identical.
-- `phone-at-dinner-1min` had no article/image collision. `relatedReview` resolves to the published `帳の向こう` review; its title, taxonomy IDs, duration, source URLs and numbered steps match the package and frozen specification.
-- `published:false` was confirmed immediately after import. After desktop/mobile preview, only this article's publication field was set to `true`.
+- The delivery record's `count=54` refers to the work history, not the seven delivered files or public work count. The history file SHA-256 is `e01d34ee78fc5b5aa53e7541f2afe6dd32cb720ba2bf55a27f8fceccc4e818c7`; it has 54 entries.
+- The initial dry-run and normal import were completed on the pre-#245 base `37ed149331a4245c177108597ded261995669aa5`; `published:false` was checked immediately afterward. The retained record has no exact command timestamp. The resumed work after #245 does not repeat either import command.
+- The PNG is 1080×1350. The imported asset is byte-identical to the delivered PNG and has the same SHA-256. The base has no collision for this slug or image.
+- The published `帳の向こう` review matches `relatedReview`, title and book. The review template derives the reciprocal work link from that relation.
 
-## Reader copy and evidence
+## Reader copy and source
 
-- The concrete worry is missing family conversation while notifications draw attention at dinner. The one-minute action is personal and optional; stopping, resting or consulting someone remain available.
-- The book connection follows the author's first-person published review. The image and page preserve the concern, a possible change in view, and a selectable next step. No AI research process, third-party review voice, private path or production detail appears in the public Markdown or rendered HTML.
-- The page distinguishes the restaurant study from this untested at-home one-minute adaptation, describes the different phone/notification and survey conditions, and retains a stop condition.
-- The publisher listing and the cited Dwyer, Kushlev and Dunn (2018) paper were checked. The paper describes a restaurant meal study with 304 participants, phones silenced in a container versus phones on the table with sound/vibration enabled, and different survey methods. The site copy keeps those limits visible.
+- The public work starts from the worry of missing family conversation while notifications attract attention. The one-minute action remains optional; stopping, resting or consulting someone remain available.
+- The work uses the author's first-person published review as its book connection. The at-home one-minute adaptation is described as untested and distinct from the restaurant study.
+- Dwyer, Kushlev and Dunn's 2018 article (DOI [10.1016/j.jesp.2017.10.007](https://doi.org/10.1016/j.jesp.2017.10.007)) describes a field experiment with over 300 community members and students sharing a restaurant meal with friends or family in the publisher's [Elsevier article page](https://www.sciencedirect.com/science/article/pii/S0022103117301737). The full paper reports 304 participants. It also distinguishes the phone conditions and survey methods. The public copy preserves those limits and does not claim that phone placement alone caused the result.
+- The publisher listing and study source were checked against the supplied package. The copy does not claim that this short home adaptation improves family conversation or relationships.
 
-## Review evidence
+## Latest-base preview and verification
 
-- Plan review, 2026-12-27T22:51:31+09:00: Claude CLI 2.1.119.f0b / `glm-5.3` returned a successful structured `diff` review, `ok:true`, blocking 0. Target hash `df0834f26f66f87100f4f460d59b9f85206a26b13ddfd761348cab1af93117cb`; session `912e3a49-f81e-4797-8abb-ca83d6c49e39`; structured-output SHA-256 `9de0af5d551c0653fc3320a037eb823edb78680e0c094f21b25e124c078e105b`.
-- Plan review, 2026-12-27T22:56:50+09:00: OpenCode 2.4.2 / provider `zai-coding-plan` / `glm-5.4` returned `review_received`, verdict `pass`, blocking 0. It used steps=2, denied tools and attested one session/response within the 600-second limit. Target hash `df0834f26f66f87100f4f460d59b9f85206a26b13ddfd761348cab1af93117cb`; session `ses_d48392670ffeMCFY6OlUR0nUkj`; structured-output SHA-256 `3621cce8b4e8668c32fc105d569fe0f5da8d4b0663ce67680b1db8b9673d02eb`. Its low advisories are covered by the post-build internal-path check and the required CI-green squash-merge procedure.
-- OpenCode's final review target `ad1bc6d0a9177780f8f455cadd9510daf624928a4a1803ec80b8b9923b81efb9` is the `review.py` SHA-256 of its canonical packet JSON; it intentionally differs from the raw staged-diff SHA-256 `e4b642ff1020237bdeef1d8b9f2823b4402e5e28e970be4e84672dee24babb1d` embedded in that packet. The raw diff was generated by `git diff --cached --unified=0`, byte-compared with a fresh command output, and its hunk counts were checked.
-- The packet included the sanitized branch/status, stat and name-status snapshot. Its `review-diff.txt` is temporary and untracked. Before commit, remove it and compare the freshly computed staged-diff SHA-256 and names against the reviewed snapshot; do not include the temporary packet in the commit.
-- Before commit or PR, both CLIs must independently pass the exact staged diff with no blocking issue. Review material is limited to the approved plan, manuscript, verification record and changes, with personal and secret information excluded.
-- After PR creation and green CI, both CLIs must review the exact PR head again before squash merge. Pages verification follows merge.
-- Because Pages output is observed after squash merge, complete the status, test-cases, verification and daily records in the retained isolated task worktree after deployment.
-- Final review target `d7b0b7db807c604e4a1e52e0395a488aa9e32fbf5bbd811769cd1ca1833ab8a0` covered the staged diff snapshot SHA-256 `5ba92a93d403d2fc5c5ae803acc7d1cf9142b07c9b88921cb1631a0eb7f6e8e3` on base `37ed149331a4245c177108597ded261995669aa5`. The `review.py` target hash is over the canonical review-packet JSON, including the requirement and artifacts; it is distinct from the raw staged-diff SHA.
-- OpenCode 2.4.2 / `zai-coding-plan/glm-5.4` completed at 2026-12-28T00:23:43+09:00, session `ses_d47e7f869ffehDdYbdTnQxYSjM`, structured-output SHA-256 `d44d5ec6a345c108c8849ebc244028584c065c72c13cc92e9b7ff1ba2d0a13a6`: `review_received`, `pass`, 0 issues. Its first same-hash invocation ended unreviewed (`stage=stream`, `reason=invalid_evidence`, exit 2); the single allowed retry returned the accepted result.
-- Claude CLI 2.1.119.c6f / `glm-5.3` completed at 2026-12-28T00:27:45+09:00, session `b8ecfe7c-2120-43cb-8bac-738f2da7ac95`, structured-output SHA-256 `fa1edf708bdd8ff56dd1c53c5ec440ced198d14382f45b8a9cdf14561dcc3254`: envelope `result/success`, actual model `glm-5.3`, phase `diff`, `ok:true`, blocking 0. Three advisories were nonblocking; the untracked temporary packet will be removed and the staged-diff snapshot will be checked by content before commit.
+- After the #245 rebase and current PlanGate pass, the target work alone was temporarily set to `published:false`. `npm run test:works-preview` then passed 112 tests across Desktop Chromium and Mobile Chrome. The test confirmed list/detail visibility, image loading and ratio, numbered steps, research limits, noindex preview state, and work→review→work navigation.
+- The preview review confirmed the supplied infographic and readable copy on desktop and mobile. After preview passed, only this work's `published` field was restored to `true`.
+- `npm run test:works`: 35 passed, including the 50-file reader-copy guard.
+- `npm run verify:frontend`: lint, typecheck and build passed. Astro reported 0 errors, 0 warnings and 0 hints. Full E2E: 169 passed, 7 skipped by existing project conditions.
+- `inbox/daily/2026-12-27.md` records the earlier 167-pass E2E run against the pre-#245 base. The 169-pass result above is the distinct current-base rerun against `5001b07110539d3f8cbf6b6daeb5ab1b4372668a`; both records describe their run accurately.
+- `npm run check:works-dist`: passed with draft exclusion verified.
+- Build output contains `/works/phone-at-dinner-1min/`, the review page, the reciprocal review-to-work link and 50 work entries. The detail page links back to the published review. There is no `noindex` directive or internal absolute path in these production HTML files.
+- The detail page's shared image is `/works/media/phone-at-dinner-1min/1080.webp`; the page references 480×600 and 1080×1350 WebP work media. Both files are present in the build.
+- The first sandboxed preview attempt could not bind to local port 4327 (`EPERM`). No listener occupied the port. The same command passed with the authorized localhost-only execution permission.
 
-## Preview and local verification
+## Review gate
 
-- `npm run test:works-preview`: 110 passed across Chromium and mobile Chrome. This exercised the preview list, the target detail, the numbered steps, noindex preview state, review round-trip and accessibility checks.
-- Preview screenshot review confirmed readable hierarchy and the supplied 4:5 infographic on desktop and mobile.
-- `npm run test:works`: 35 passed; the content guard now expects 49 work Markdown files, exactly one above the prior 48.
-- `npm run verify:frontend`: passed. Lint and typecheck passed; Astro reported 0 errors, 0 warnings and 0 hints. Full E2E: 167 passed, 7 skipped by existing project conditions.
-- `npm run check:works-dist`: passed.
-- Build output includes `/works/phone-at-dinner-1min/`, a reciprocal review link, the 1080×1350 shared image and 480×600 / 1080×1350 WebP assets. No `noindex` directive is present in production output.
-- The built article and page HTML were manually checked for private paths and production-process wording; none were present.
+- PlanGate passed on the updated 49→50 plan with both required CLI/model legs. Full review artifacts and hashes are kept outside the PR diff.
+- The current final diff and the PR's merge-before review remain required after the remaining task records are fixed.
 
 ## Release state
 
-- The current final review gate must pass before commit or PR. The merge-before gate runs after PR and green CI; Pages deployment and independent production URL/image checks follow merge.
+- PR #246 must be updated to the rebased branch and pass CI. Squash merge and Pages production verification are pending.

@@ -4,34 +4,31 @@
 
 - task-id: TASK-works-autopublish-20261227-phone-at-dinner-1min
 - state: in-progress
-- updated: 2026-12-27
+- updated: 2026-12-28
 
 ## Summary
 
-- `phone-at-dinner-1min` was imported, previewed on desktop and mobile, then published in the isolated branch.
-- Only the new work content/image, the fixed count expectation, and this task record are in scope.
+- PR #245 のmerge後、branchを`origin/main` `5001b07110539d3f8cbf6b6daeb5ab1b4372668a`へrebaseした。最新mainは49件、今回分を含むbranchは50件。固定件数を49から50へ更新した。
+- 初回import直後の`published:false`は#245 merge前に確認済み。最新PlanGate pair通過後、対象だけ一時falseに戻してPC/mobile previewを実施し、確認後に対象だけtrueへ戻した。
+- 入力した図解と本文は納品物のまま保持し、他作品やサイトUIは変更していない。
 
 ## Verification Result
 
-- `npm run test:works-preview`: 110 passed.
-- `npm run test:works`: 35 passed.
-- `npm run verify:frontend`: passed; full E2E 167 passed and 7 skipped.
-- `npm run check:works-dist`: passed.
-- Plan review by Claude CLI / GLM-5.3 and OpenCode / GLM-5.4: pass, blocking 0.
-- Final review pair on target `d7b0b7db807c604e4a1e52e0395a488aa9e32fbf5bbd811769cd1ca1833ab8a0`: pass, blocking 0. The current status update changes the packet, so the refreshed exact diff must pass both CLIs before commit/PR.
-- Merge-before review, CI, squash merge and Pages production checks remain.
+- 7点納品物のSHA-256はdelivery recordと一致し、記録の`cmp:true`を確認した。履歴count=54は公開work数ではなくhistoryの総件数。
+- 最新baseで`test:works-preview`: 112 passed。Desktop ChromiumとMobile Chromeで一覧・詳細・画像・手順・研究範囲・安全文を確認し、ワークと書評の両方向リンクも通った。
+- `npm run test:works`: 35 passed。固定期待値50と現在のwork Markdown実数50を確認。
+- `npm run verify:frontend`: lint/typecheck/build通過、Astro 0 errors/warnings/hints、E2E 169 passed・7 skipped。
+- `npm run check:works-dist`: draft exclusion verified.
+- build outputに一覧と詳細を生成。OG/shared imageは1080×1350 WebP、work mediaは480×600と1080×1350。noindexや内部絶対パスはない。
+- 最新PlanGateの両CLIレビューはpass、blocking 0。審査CLIのsession/hash証跡はPR差分の外に保管。
 
 ## Scope Check
 
-- Target count is 49 including this work; the prior expected value 48 changed once.
-- No social post, unrelated work, inbox source file, or site UI/config change was included.
+- 変更は本work、納品図解、固定件数の49→50、今回のtask record、12/27作業dailyに限定。
+- SNS投稿、作品の再制作、既存レビューや他作品の編集は行っていない。
 
 ## Next Action
 
-- The final review pass for target `d7b0b7db807c604e4a1e52e0395a488aa9e32fbf5bbd811769cd1ca1833ab8a0` is recorded. Commit and PR remain gated on both authorized CLIs passing the exact staged diff with no blocking issues.
-- After PR creation and green CI, rerun both authorized CLIs against the exact PR head before squash merge. Confirm Pages output after merge.
-- Since Pages is checked after squash merge, record the final production URLs/images and close the status, test cases, verification and daily entry in the retained isolated task worktree after deployment.
-
-## Daily Record
-
-- Record the completed release in `inbox/daily/2026-12-27.md`.
+- 現在のPR #246をrebase後の内容で更新し、CI greenを確認する。
+- merge前レビューpairのpass後にsquash mergeし、Pages本番で一覧・詳細・書評相互リンク・共有/最適化画像を確認する。
+- 本番確認後にこのstatus、verification、test casesと`inbox/daily/2026-12-28.md`を完了状態へ更新する。

@@ -17,9 +17,13 @@
 - `phone-at-dinner-1min` を一覧・詳細・書評相互リンク付きで公開する。
 - 画像、本文、出典、研究限界と制作時検証の一致を保ち、本番でページと共有画像を確認する。
 
+## 並行PRマージ後の基準
+
+- #245のmergeに伴い、現在の基準は`origin/main` `5001b07110539d3f8cbf6b6daeb5ab1b4372668a`。既存work Markdown 49件に今回の1件を加え、固定期待値を50件にする。
+
 ## Scope
 
-- 含める: 既存納品物7点のhash/一致確認、PlanGate、取り込み、preview、公開フラグ、対象テストの固定件数を48から49へ更新、検証記録、必要なdaily、レビュー、commit/PR/CI/squash merge、Pages確認。
+- 含める: 既存納品物7点のhash/一致確認、PlanGate、取り込み、preview、公開フラグ、対象テストの固定件数を49から50へ更新、検証記録、12/27・12/28のdaily、レビュー、commit/PR/CI/squash merge、Pages確認。
 - 含めない: 画像・原稿の再生成や修正、別作品、既存mainの変更、SNS投稿、公開文への内部パスや制作事情の記載。
 
 ## Constraints
