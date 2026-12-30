@@ -1,0 +1,17 @@
+{
+  "target_hash": "fef26f2fc976dca50d446155e82696f7172ea5b905326a147277d8fc3ae56894",
+  "verdict": "pass",
+  "issues": [],
+  "unverified": [
+    "PNG本体は未提供。1080×1350寸法、SHA-256 2fe7e179…、取り込み後のbyte一致、画像内の見出し・3手順・注記のfrozen-spec一致は、input-check.mdとverification.mdの記録にのみ依存する。",
+    "入力7点のSHA-256再計算と、対象hash fef26f2f…自体の算出は提供資料からは実行できない。",
+    "src/content/reviews/watashi-ga-machigatteru-kamosirenai.md は未提供。title一致、公開状態、works-preview-e2e.tsの往復テストが必要とするpurchaseLinks（af.moshimo.com）の存在、書評ページから新規ワークへのリンク表示は未確認。",
+    "最新origin/main 7fe34c82…におけるslug・画像の不存在、および提供ファイル外（scripts/check-works-dist.mjs、ページテンプレート、他テスト）に51件固定の参照が残っていないことは未確認。",
+    "既存51作品に同名titleがないことは記録されていない。works-preview-e2e.tsはtitle完全一致のgetByRole検索を使うため、重複があればstrict modeで失敗する。",
+    "worksページ・書評テンプレート（手順のol描画、questionの表示位置、未検証の固定文、'この本から試せるワーク'導線）は未提供。tests/e2e/works.spec.tsとplaywright.works.config.tsが、提供のworks-preview-e2e.ts・works-preview-config.tsと同一ことも未確認。",
+    "Claude CLI glm-5.3によるPlanGate審査はplan.md rev.3時点で未実施・未記録。plan手順1は両審査人の成立を要求する。対象hash fef26f2f…のRevision Log記載もまだない。",
+    "dry-run、通常import、works:preview目視、test:works-preview、手動360px、test:works、verify:frontend、check:works-dist、Claude/GLM最終差分レビュー、PR CI、squash merge、Pages公開後確認はすべて未実施の将来工程で、証拠はない。",
+    "Krugerほか(2005) Study 4の内容（54人27組、同/逆調子の音読、p=.007）と出版社書店URL・ISBNは、オフラインでは独立検証できない。sources.mdの記録に依存する。",
+    "docs/tasks/_templates/のテンプレート適合、repoに固定のdaily/worklogパスが存在するか、docs/tasks配下の記録がビルド対象サイトに含まれないかは未確認。"
+  ]
+}

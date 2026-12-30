@@ -1,0 +1,28 @@
+{
+  "requested_model": "glm-5.3",
+  "effort": "high",
+  "phase": "diff",
+  "target_hash": "fef26f2fc976dca50d446155e82696f7172ea5b905326a147277d8fc3ae56894",
+  "authorization": "2026-12-30 user continuing permission for sanitized PlanGate, copy, verification evidence and site context",
+  "started_at": "2026-12-30T14:46:13.671421+00:00",
+  "elapsed_seconds": 294.64,
+  "exit_code": 0,
+  "fallback_used": false,
+  "rate_limit_detected": false,
+  "schema_repaired": true,
+  "dispatch_count": 2,
+  "dispatch_errors": 1,
+  "state": "review_received_ok",
+  "envelope_type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "actual_model": "glm-5.3",
+  "assistant_models": [
+    "glm-5.3"
+  ],
+  "dispatch_results_matched": true,
+  "structured_output_present": true,
+  "structured_output_valid": true,
+  "blocking_count": 0,
+  "issue_count": 2
+}

@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "category": "maintainability",
+      "file": "plan.md",
+      "lines": "74-76",
+      "problem": "バンドルはrev.4（対象hash fef26f2fc976dca50d446155e82696f7172ea5b905326a147277d8fc3ae56894）だが、Revision Logはrev.3（hash 6ff8354d...）で止まっている。rev.3以降に追加されたinput-check.mdと、それに伴う計画文言の変更差分が計画書内で追跡できず、最後にGLM審査済みの状態からの変更内容を読み取れない。今回のClaude/GLM両審査をこのbundleに対して実施し記録する前提の記述もない。",
+      "recommendation": "両レビュー成立後に、対象hash fef26f2...・日時・結果をrev.4エントリとしてRevision Logへ追記し、rev.3からの差分（input-check.mdの追加と入力確認結果の反映、その他の文言変更）を一行で明記する。commit前に追記済みか確認する。",
+      "severity": "advisory"
+    },
+    {
+      "category": "correctness",
+      "file": "plan.md",
+      "lines": "59-60",
+      "problem": "同一の2工程の実行順が2箇所で逆になっている。Implementation Steps 3（38行目）は「まず test:works-preview を実行し、終了後に works:preview で目視」と規定する一方、Verificationのリスト（59-60行目）は works:preview を先に並べ、test:works-preview に「preview server終了後に実行」と注記する。誤読して手動preview serverを起動したままE2Eを実行すると、works-preview-config.ts の reuseExistingServer:false と port 4327 のためE2EのwebServer起動が失敗する。どちらの順でも注意して実行すれば安全で、失敗も停止条件で捕捉されるため公開の安全性は保たれる。",
+      "recommendation": "Steps 3どおり自動E2Eを先に、手動works:previewを後に統一し、Verificationのリスト並びと注記も同じ順に合わせる。あわせてport 4327では同時に1つのserverしか使えない旨を1箇所に集約し、実施証跡には実際に実行した順を記録する。",
+      "severity": "advisory"
+    }
+  ],
+  "notes_for_next_review": "diffレビューでは次を確認する。(1) 差分が新規work md（two-tones-1min、published:true）・PNG（入力SHA 2fe7e179... とbyte一致）・work-import.test.mjsの件数51→52（テスト名と期待値のみ）・task記録に限定され、SNS原稿・制作inbox成果物・本番外ファイルが混入していないこと。(2) 取り込み済みmdのfrontmatterとbodyがsite-work.json（SHA 5772f801...）どおりで、他workのpublishedが変わっていないこと。(3) evidenceNote・safetyNote・question・本文からAIの調査事情・第三者レビュー視点・読了や体験の推測が排除されていること。(4) 詳細ページに works.spec.ts が全workでassertする「この短縮ワーク自体は未検証です。変化を保証するものではありません。」が表示されること。(5) commit前にsecrets・個人情報・絶対ローカルパス・raw CLI envelopeのscrub確認。(6) rev.4として両レビューの対象hash fef26f2...と結果をRevision Logへ追記したか（advisory 1の対応）。(7) works:previewとtest:works-previewの実行順を統一し、実行証跡でport 4327の単一server制約を守ったか（advisory 2の対応）。(8) 「公開完了」の記載はPages公開URLの実物確認後のみとする。モバイル自動チェックはPixel 7（412px）のため、手動360px目視の実施記録も参照する。",
+  "ok": true,
+  "phase": "arch",
+  "summary": "rev.4（bundle hash fef26f2...）をarch観点で評価した。変更範囲は新規work 1点・固定件数テスト51→52・task記録に限定され、pbi-input・docs-works-publishing・lightweight-plangate の間で継続承認・単一writer・隔離worktreeの前提が一致している。site-work.json は work-import.mjs の全検査（taxonomy、公開書評title、HTTPS出典、PNG寸法、限定表現ガード、slug衝突）に適合し、入力7点のSHA再計算・1080×1350確認・最新main 7fe34c8 での衝突なしを input-check.md が記録済みである。読者向け文章は本人目線を保ち、本の着想と独自翻案、送り手音読の研究と受け手黙読の短縮版（未検証）の区別、休む・相談する・終える選択と中止目安が保持されている。実行順はdry-run→import→preview（自動desktop/mobile＋手動360px）→公開フラグ→test:works→verify:frontend→check:works-dist→両レビュー→PR/CI→squash merge→Pages実物確認で、各段階に停止条件が置かれている。秘密・個人情報・ローカルパスの除外と送信対象hashの記録も宣言済みである。blockingは確認できず、advisory 2件（Revision Logのrev.4未記載、Steps 3とVerificationでpreview/E2E実行順の記述が逆）にとどまる。"
+}
