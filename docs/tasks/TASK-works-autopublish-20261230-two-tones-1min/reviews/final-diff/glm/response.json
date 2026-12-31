@@ -1,0 +1,10 @@
+{
+  "target_hash": "15ed7f8222fe1a40ecd71bf4cd64d0ee9536a8e55015fe517313e320d68e2860",
+  "verdict": "pass",
+  "issues": [],
+  "unverified": [
+    "The PNG was not supplied as an artifact; its 1080x1350 dimensions, byte-identical import and SHA-256 `2fe7e179eb1bf61bd283fc052d44a786fd5551825b028b93efb426ed5127da19` are attested in `docs/tasks/TASK-works-autopublish-20261230-two-tones-1min/input-check.md` (lines 7 and 11) and `docs/tasks/TASK-works-autopublish-20261230-two-tones-1min/status.md` (line 5) but were not independently recomputed.",
+    "Other work pages, the current taxonomy and related-review sources, the original inbox JSON, and a base-to-target diff were not supplied; exclusivity of `published:true`, taxonomy/review validity, preservation of the immutable draft, and limitation of the test edit to the 51-to-52 change rely on `docs/tasks/TASK-works-autopublish-20261230-two-tones-1min/input-check.md` (lines 21–32) and the supplied current files.",
+    "Command logs and built output were not supplied; the reported 116 preview tests, 35/35 works tests, 173 passed and 7 skipped frontend verification, `check:works-dist` pass, reciprocal review link, and 480/1080 WebP outputs are attested in `docs/tasks/TASK-works-autopublish-20261230-two-tones-1min/status.md` (lines 7–10) but were not reproduced. `docs/tasks/TASK-works-autopublish-20261230-two-tones-1min/test-cases.md` (lines 3–29) also retains unchecked checkboxes."
+  ]
+}

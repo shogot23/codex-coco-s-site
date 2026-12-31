@@ -1,0 +1,15 @@
+{
+  "phase": "preflight",
+  "checked_at": "2026-12-31T00:25:28+09:00",
+  "requested_model": "glm-5.3",
+  "actual_model": "glm-5.3",
+  "effort": "low",
+  "exit_code": 0,
+  "envelope_type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "structured_output_valid": true,
+  "schema_repaired": false,
+  "retry": "one sandbox-timeout attempt; safe diagnostics found sandbox network disabled and no HTTP/auth/permission/connection/quota marker; one permission-approved identical preflight passed",
+  "raw_stream_retained_outside_repo": true
+}

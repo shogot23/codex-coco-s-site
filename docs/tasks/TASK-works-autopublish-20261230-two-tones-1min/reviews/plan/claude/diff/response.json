@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "category": "maintainability",
+      "file": "plan.md",
+      "lines": "59-60",
+      "problem": "preview/testの実行順がplan内で食い違っている。Implementation Steps第3段（38行目）は「まず npm run test:works-preview を実行し、終了後に npm run works:preview で目視」と定めるが、Verificationのリスト（59-60行目）は works:preview を先に並べ、test:works-preview に「preview server終了後に実行」と注記しており、逆順として読める。test-cases.mdのPreview節はSteps側と同じ順（test→手動目視）である。前回arch reviewのadvisory 2が統一を求めた項目で、このままでは実行証跡の順序が実行者により分かれる。ただしtest:works-previewのconfigはport 4327・reuseExistingServer:falseであり、両順ともserver終了の注記さえ守れば競合は起きない。",
+      "recommendation": "Verificationの並びを第3段どおり test:works-preview → works:preview に合わせる（または Verification が順序を示さない一覧である旨を一文で明記する）。実行記録にも採用した順序と、port 4327の単一server制約（手動preview serverは自動テスト前に終了）を残す。",
+      "severity": "advisory"
+    },
+    {
+      "category": "maintainability",
+      "file": "plan.md",
+      "lines": "74-76",
+      "problem": "Revision Logがrev.3までで、対象hash fef26f2...のレビュー記録（rev.4）がまだない。rev.3はGLM審査が旧バンドルhash 6ff8354d...で成立したことを記録しており、現バンドルfef26f2...にはrev.3後に加えたarch助言対応分が含まれる。Claude diffレビュー（本審査）の結果とhashはこのレビューの完了後にしか記録できないため現時点での欠落自体は正当だが、実装着手前に追記が必須である。publish/dev-critical ではStep 1が「両レビューで成立・blocking 0」をゲートとしており、記録が残っていないまま進むと審査根拠が追跡不能になる。",
+      "recommendation": "本diffレビュー成立後、rev.4として対象hash fef26f2...とClaudeレビュー結果（blocking数）を追記してから実装へ進む。あわせてrev.3のGLM承認が旧hashである点を明記するか、最終バンドルfef26f2...についてGLM側の確認（差分がarch助言対応に限る旨の確認でもよい）を取り、rev.4に双方の対象hashと結果を揃えて記録する。",
+      "severity": "advisory"
+    }
+  ],
+  "notes_for_next_review": "cross-checkでは次を確認する。(1) rev.4に両レビューの対象hash fef26f2...と結果が追記済みで、実装着手がその後であること。(2) 実装差分が新規work md（frontmatterとbodyがsite-work.json SHA 5772f801...どおり、published:trueは対象mdのみで他workは不変）・PNG（入力SHA 2fe7e179...とbyte一致、1080×1350）・work-import.test.mjsの件数51→52（テスト名と期待値のみ）・task記録に限定され、SNS原稿・制作inbox成果物・本番外ファイルが混入していないこと。(3) 実行証跡が統一順（test:works-preview→works:preview）で、port 4327の単一server制約（reuseExistingServer:false、手動previewとの並行なし）を守っていること。(4) 詳細ページにworks.spec.tsが全workでassertする「この短縮ワーク自体は未検証です。変化を保証するものではありません。」が表示され、test:works-previewがdesktop/mobile両projectで52件分成功していること。(5) Pixel 7（412px）の自動チェックに対する手動360px目視の実施記録。(6) commit前のsecrets・個人情報・絶対ローカルパス・raw CLI envelopeのscrub確認。(7) 「公開完了」の記載がPages公開URLの実物確認後のみであること。(8) pbi-inputの承認範囲どおり、審査送信資料に秘密・個人情報・ローカルパスが含まれていないこと。",
+  "ok": true,
+  "phase": "diff",
+  "summary": "PlanGate 4ファイル（pbi-input.md、plan.md、test-cases.md、input-check.md）のdiffレビューを実施した。スコープ宣言は新規work md・PNG・件数テスト51→52・task記録に限定され、SNS原稿・inbox成果物・本番外ファイルを明示的に除外している。継続承認の適用範囲、publish/dev-critical に必要なClaude/GLM両レビューゲート、dry-run→import（published:false強制）→preview/test→対象のみtrue→test/verify/dist→PR/CI/Pages確認の順序、失敗時の中止条件が現行仕様（docs-works-publishing、work-import.mjs、works.spec、lightweight-plangate）と整合している。入力7点のSHA・書誌・taxonomy・PNG寸法の確認記録はwork-import.mjsの検査内容と一致し、evidenceNote・safetyNote・question・本文からAIの調査事情・第三者レビュー視点・読了や体験の推測は排除され、研究と短縮版の差・未検証・中止目安が保たれている。絶対ローカルパスや秘密は含まれず、実行済みを装う記載や先行する「公開完了」の記載もない。blockingは0、advisory 2件（preview/test実行順の記載不一致、rev.4のRevision Log追記が未了）。"
+}
